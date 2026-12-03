@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yeamin Opu – Welcome to my world</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04140d;--bg2:#0a2a1b;--g:#34e89e;--g2:#10b981;--g3:#a7f3d0;--txt:#eafff5;--mut:#9ccfb6;--card:rgba(10,40,28,.55);--bd:rgba(167,243,208,.18);--ease:cubic-bezier(.32,.72,0,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,sans-serif}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 80% at 70% 10%,#14583a 0%,#0a2a1b 45%,#04140d 100%)}
+#bg svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.moon{position:absolute;top:9%;right:12%;width:clamp(90px,16vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4fff9,#b9f5d8 60%,#6fe0b0);box-shadow:0 0 80px 20px rgba(52,232,158,.35);animation:float 9s ease-in-out infinite}
+.hill{transform-origin:bottom;animation:sway 14s ease-in-out infinite alternate}
+.h2{animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes sway{to{transform:translateX(-2.5%) scale(1.04)}}
+#cv{position:fixed;inset:0;z-index:1;pointer-events:none}
+main{position:relative;z-index:2;min-height:100vh}
+.view{position:absolute;inset:0;padding:28px 20px 130px;max-width:1000px;margin:auto;opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s;overflow-y:auto}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+#home{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.wel{font-size:clamp(18px,3.4vw,26px);color:var(--g3);letter-spacing:.04em;padding:10px 22px;border:1px solid var(--bd);border-radius:99px;background:var(--card);backdrop-filter:blur(14px);animation:pop 1s var(--ease) both}
+h1{font-size:clamp(52px,13vw,120px);line-height:1;margin:18px 0 6px;font-weight:700;background:linear-gradient(120deg,#eafff5,#34e89e 50%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1.2s .15s var(--ease) both;filter:drop-shadow(0 6px 30px rgba(52,232,158,.35))}
+.sub{font-size:clamp(18px,3vw,24px);color:var(--mut);margin:0 0 30px;animation:pop 1.2s .3s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.btn{font:600 20px Fredoka,sans-serif;color:#03150d;background:linear-gradient(135deg,#6bf5bd,#10b981);border:0;border-radius:22px;padding:20px 40px;min-height:64px;cursor:pointer;box-shadow:0 10px 30px rgba(16,185,129,.45),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .3s}
+.btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 18px 44px rgba(52,232,158,.55),inset 0 2px 0 rgba(255,255,255,.5)}
+.btn:active{transform:scale(.93)}
+.btn.big{font-size:26px;padding:24px 56px;animation:pop 1.2s .45s var(--ease) both,pulse 2.8s 1.7s infinite}
+.btn.ghost{background:var(--card);color:var(--g3);border:1px solid var(--bd);box-shadow:none;backdrop-filter:blur(10px)}
+@keyframes pulse{50%{box-shadow:0 10px 50px rgba(52,232,158,.8),inset 0 2px 0 rgba(255,255,255,.5)}}
+.btn:focus-visible,.dock button:focus-visible,.tile:focus-visible,.card:focus-visible{outline:3px solid var(--g3);outline-offset:3px}
+h2{font-size:clamp(32px,6vw,48px);margin:10px 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:24px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 50px rgba(0,0,0,.3);transition:transform .45s var(--ease)}
+.card:hover{transform:translateY(-4px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.av{width:120px;height:120px;border-radius:36px;background:linear-gradient(135deg,#34e89e,#047857);display:grid;place-items:center;font:700 48px Fredoka;color:#03150d;box-shadow:0 0 40px rgba(52,232,158,.5);animation:float 6s ease-in-out infinite}
+.bio{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bio p{margin:6px 0 0;color:var(--mut);font-size:18px;line-height:1.6;max-width:56ch}
+.chip{display:inline-block;padding:8px 16px;border-radius:99px;background:rgba(52,232,158,.14);border:1px solid var(--bd);margin:4px 6px 0 0;font-weight:600}
+.card h3{margin:0 0 8px;font-size:24px}
+.card p{margin:0;color:var(--mut);line-height:1.55}
+.big-n{font:700 44px Fredoka;color:var(--g)}
+.bar{height:14px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#10b981,#6bf5bd);transition:width 1.4s var(--ease)}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:26px;backdrop-filter:blur(16px);transition:transform .4s var(--ease),border-color .3s}
+.tile:hover{transform:translateY(-6px) scale(1.03);border-color:var(--g)}
+.tile:active{transform:scale(.95)}
+.tile .em{font-size:52px;display:block;margin-bottom:8px}
+.tile h3{margin:0;font-size:26px}.tile p{margin:4px 0 0;color:var(--mut)}
+.arena{margin-top:18px;min-height:420px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top b{font:600 22px Fredoka}
+#field{position:relative;height:340px;border-radius:24px;background:rgba(0,0,0,.25);border:1px dashed var(--bd);overflow:hidden;touch-action:manipulation}
+.orb{position:absolute;width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 30% 30%,#fff,#34e89e 45%,#047857);box-shadow:0 0 28px #34e89e;animation:orb .35s var(--ease)}
+@keyframes orb{from{transform:scale(0)}}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:440px;margin:auto}
+.mc{aspect-ratio:1;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
+.mc div{position:relative;width:100%;height:100%;transition:transform .55s var(--ease);transform-style:preserve-3d}
+.mc.f div{transform:rotateY(180deg)}
+.mc span{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(28px,8vw,42px)}
+.mc .a{background:linear-gradient(135deg,#10b981,#065f46);box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.mc .b{background:#eafff5;transform:rotateY(180deg)}
+.mc.ok .b{background:#a7f3d0;box-shadow:0 0 24px #34e89e}
+#rx{width:100%;height:340px;border-radius:24px;border:0;font:700 34px Fredoka;color:#fff;cursor:pointer;transition:background .25s,transform .3s var(--ease);background:#0b3d29}
+#rx:active{transform:scale(.97)}
+.dock{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:10px;border-radius:34px;background:rgba(8,36,25,.65);border:1px solid var(--bd);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:calc(100vw - 20px)}
+.dock button{all:unset;box-sizing:border-box;cursor:pointer;min-width:72px;height:64px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px Fredoka;color:var(--mut);transition:transform .4s var(--ease),background .3s,color .3s}
+.dock button b{font-size:26px;line-height:1;transition:transform .4s var(--ease)}
+.dock button:hover b{transform:translateY(-4px) scale(1.2)}
+.dock button:active{transform:scale(.88)}
+.dock button.on{background:rgba(52,232,158,.2);color:var(--g3)}
+.toast{position:fixed;z-index:9;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-140%);background:var(--g);color:#03150d;font:600 18px Fredoka;padding:14px 26px;border-radius:99px;transition:transform .6s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.s{transform:translate(-50%,0)}
+@media(max-width:520px){.dock button{min-width:60px}.btn{width:100%}.top .btn{width:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="moon"></div>
+  <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b45"/><stop offset="1" stop-color="#04140d"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4a31"/><stop offset="1" stop-color="#04140d"/></linearGradient></defs>
+    <path class="hill h2" d="M-100 560 Q150 420 380 520 T800 480 T1200 500 T1600 450 V800 H-100Z" fill="url(#g2)" opacity=".8"/>
+    <path class="hill" d="M-100 650 Q200 540 460 640 T900 610 T1300 640 T1600 590 V800 H-100Z" fill="url(#g1)"/>
+    <g fill="#031009"><path d="M-20 800 V690 L40 560 L100 690 V800Z"/><path d="M60 800 V710 L120 600 L180 710 V800Z"/><path d="M1260 800 V700 L1330 560 L1400 700 V800Z"/><path d="M1340 800 V720 L1400 610 L1460 720 V800Z"/></g>
+  </svg>
+</div>
+<canvas id="cv"></canvas>
+<div class="toast" id="toast"></div>
+
+<main>
+<section class="view on" id="home">
+  <div class="wel">🌿 Welcome to my world</div>
+  <h1>Yeamin Opu</h1>
+  <p class="sub">Student · Gamer · Anime artist</p>
+  <button class="btn big" data-go="about">Explore me</button>
+</section>
+
+<section class="view" id="about">
+  <h2>About me</h2>
+  <div class="card bio">
+    <div class="av">YO</div>
+    <div>
+      <h3>Yeamin Opu</h3>
+      <p>Hi, I’m Opu, a student from Rajshahi, Bangladesh. I spend my free time gaming and drawing my favorite anime characters. Welcome to my little green corner of the internet.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>🎓 Student</h3><p>Learning something new every day.</p></div>
+    <div class="card"><h3>📍 Rajshahi</h3><p>Home is the Silk City of Bangladesh.</p></div>
+    <div class="card"><h3>🎮 Gaming</h3><p>Always up for one more match.</p></div>
+    <div class="card"><h3>🎨 Anime art</h3><p>Sketching characters I love.</p></div>
+  </div>
+  <p style="margin:22px 0 4px;color:var(--mut)">Things I love</p>
+  <span class="chip">Gaming</span><span class="chip">Anime</span><span class="chip">Drawing</span><span class="chip">Night vibes</span>
+  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><button class="btn" data-go="games">Play mini games</button><button class="btn ghost" data-go="dash">Open dashboard</button></div>
+</section>
+
+<section class="view" id="dash">
+  <h2>Dashboard</h2>
+  <div class="grid">
+    <div class="card"><p>Time in Rajshahi</p><div class="big-n" id="clk">--:--</div><p id="dt"></p></div>
+    <div class="card"><p>Games played</p><div class="big-n" id="played">0</div><p>Level <b id="lvl">1</b></p><div class="bar"><i id="xp"></i></div></div>
+    <div class="card"><p>Orb Rush best</p><div class="big-n" id="b1">0</div></div>
+    <div class="card"><p>Memory best (fewest moves)</p><div class="big-n" id="b2">–</div></div>
+    <div class="card"><p>Fastest reaction</p><div class="big-n" id="b3">–</div></div>
+    <div class="card"><p>Passion meter</p>
+      <span>Gaming</span><div class="bar"><i data-w="95"></i></div>
+      <span>Anime art</span><div class="bar"><i data-w="85"></i></div>
+      <span>Studying</span><div class="bar"><i data-w="75"></i></div></div>
+  </div>
+  <div style="margin-top:22px"><button class="btn ghost" id="reset">Reset my scores</button></div>
+</section>
+
+<section class="view" id="games">
+  <h2>Mini games</h2>
+  <div class="grid" id="menu">
+    <button class="tile" data-game="orb"><span class="em">🔮</span><h3>Orb Rush</h3><p>Tap glowing orbs for 20 seconds.</p></button>
+    <button class="tile" data-game="mem"><span class="em">🌸</span><h3>Anime Match</h3><p>Find all the matching pairs.</p></button>
+    <button class="tile" data-game="rx"><span class="em">⚡</span><h3>Reflex Test</h3><p>Tap the moment it turns green.</p></button>
+  </div>
+  <div class="card arena" id="arena" hidden></div>
+</section>
+</main>
+
+<nav class="dock" aria-label="Main">
+  <button data-go="home" class="on"><b>🏠</b>Home</button>
+  <button data-go="about"><b>🌸</b>About</button>
+  <button data-go="dash"><b>📊</b>Dashboard</button>
+  <button data-go="games"><b>🎮</b>Games</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={played:0,b1:0,b2:0,b3:0};
+try{const r=localStorage.getItem('opu');if(r)S={...S,...JSON.parse(r)}}catch(e){}
+const save=()=>{try{localStorage.setItem('opu',JSON.stringify(S))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2200)}
+
+/* navigation */
+const names=['home','about','dash','games'];
+function go(n){if(!names.includes(n))n='home';$$('.view').forEach(v=>v.classList.toggle('on',v.id===n));$$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===n));if(n==='dash')dash();if(n!=='games')stopGame();try{history.replaceState(null,'','#'+n)}catch(e){}$('#'+n).scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* dashboard */
+function dash(){$('#played').textContent=S.played;const l=Math.floor(S.played/3)+1;$('#lvl').textContent=l;$('#b1').textContent=S.b1;$('#b2').textContent=S.b2||'–';$('#b3').textContent=S.b3?S.b3+' ms':'–';
+setTimeout(()=>{$('#xp').style.width=(S.played%3)/3*100+'%';$$('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')},150)}
+function tick(){const d=new Date(),o={timeZone:'Asia/Dhaka'};$('#clk').textContent=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dt').textContent=d.toLocaleDateString('en-GB',{...o,weekday:'long',day:'numeric',month:'long'})}
+setInterval(tick,1000);tick();
+$('#reset').onclick=()=>{S={played:0,b1:0,b2:0,b3:0};save();dash();toast('Scores reset')};
+
+/* games */
+let stop=()=>{};
+function stopGame(){stop();stop=()=>{};$('#arena').hidden=true;$('#menu').hidden=false}
+function open(html){$('#menu').hidden=true;const a=$('#arena');a.hidden=false;a.innerHTML=`<div class="top"><button class="btn ghost" id="back" style="min-height:52px;padding:12px 26px;font-size:18px">Back</button>${html}</div>`;$('#back').onclick=stopGame;return a}
+function done(){S.played++;save()}
+$$('[data-game]').forEach(t=>t.onclick=()=>({orb,mem,rx})[t.dataset.game]());
+
+function orb(){
+  const a=open('<b>Score <span id="sc">0</span></b><b>Time <span id="tm">20</span>s</b>');
+  a.insertAdjacentHTML('beforeend','<div id="field"></div><div style="text-align:center;margin-top:14px"><button class="btn" id="go">Start</button></div>');
+  let sc=0,t=20,iv,sp;const f=$('#field');
+  const spawn=()=>{f.innerHTML='';const o=document.createElement('button');o.className='orb';o.setAttribute('aria-label','Orb');o.style.left=Math.random()*(f.clientWidth-68)+'px';o.style.top=Math.random()*(f.clientHeight-68)+'px';o.onpointerdown=()=>{sc++;$('#sc').textContent=sc;spawn()};f.appendChild(o);clearTimeout(sp);sp=setTimeout(spawn,1100)};
+  const end=()=>{clearInterval(iv);clearTimeout(sp);f.innerHTML='<div style="display:grid;place-items:center;height:100%;font:700 36px Fredoka">Score: '+sc+'</div>';done();if(sc>S.b1){S.b1=sc;save();toast('New best: '+sc+' 🎉')}$('#go').disabled=false;$('#go').textContent='Play again'};
+  $('#go').onclick=()=>{sc=0;t=20;$('#sc').textContent=0;$('#tm').textContent=t;$('#go').disabled=true;spawn();iv=setInterval(()=>{t--;$('#tm').textContent=t;if(t<=0)end()},1000)};
+  stop=()=>{clearInterval(iv);clearTimeout(sp)};
+}
+
+function mem(){
+  const a=open('<b>Moves <span id="mv">0</span></b>');
+  const em=['🌸','🎮','⚔️','🦊','🐉','🍙','🌙','⭐'];
+  const d=[...em,...em].sort(()=>Math.random()-.5);
+  a.insertAdjacentHTML('beforeend','<div class="mem">'+d.map((e,i)=>`<button class="mc" data-i="${i}" aria-label="Card"><div><span class="a">❔</span><span class="b">${e}</span></div></button>`).join('')+'</div>');
+  let first=null,lock=false,mv=0,found=0;
+  $$('.mc').forEach(c=>c.onclick=()=>{
+    if(lock||c.classList.contains('f'))return;c.classList.add('f');
+    if(!first){first=c;return}
+    mv++;$('#mv').textContent=mv;
+    if(d[first.dataset.i]===d[c.dataset.i]){first.classList.add('ok');c.classList.add('ok');first=null;found++;
+      if(found===8){done();if(!S.b2||mv<S.b2){S.b2=mv;save()}toast('Cleared in '+mv+' moves 🎉')}}
+    else{lock=true;const p=first;first=null;setTimeout(()=>{p.classList.remove('f');c.classList.remove('f');lock=false},800)}
+  });
+}
+
+function rx(){
+  const a=open('<b id="rt">Best: '+(S.b3?S.b3+' ms':'–')+'</b>');
+  a.insertAdjacentHTML('beforeend','<button id="rx">Tap to start</button>');
+  const b=$('#rx');let st=0,tm,state=0;
+  b.onpointerdown=()=>{
+    if(state===0){state=1;b.style.background='#7f1d1d';b.textContent='Wait for green…';tm=setTimeout(()=>{state=2;st=performance.now();b.style.background='#10b981';b.textContent='TAP NOW!'},1200+Math.random()*2800)}
+    else if(state===1){clearTimeout(tm);state=0;b.style.background='#0b3d29';b.textContent='Too early! Tap to retry'}
+    else{const ms=Math.round(performance.now()-st);state=0;b.style.background='#0b3d29';b.textContent=ms+' ms · tap to retry';done();if(!S.b3||ms<S.b3){S.b3=ms;save();$('#rt').textContent='Best: '+ms+' ms';toast('New record ⚡')}}
+  };
+  stop=()=>clearTimeout(tm);
+}
+
+/* sakura + firefly canvas */
+const cv=$('#cv'),x=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const mk=()=>({x:Math.random()*W,y:Math.random()*-H,r:4+Math.random()*7,v:.4+Math.random()*1.1,w:Math.random()*6,s:.01+Math.random()*.02,leaf:Math.random()<.55});
+for(let i=0;i<55;i++){const p=mk();p.y=Math.random()*H;P.push(p)}
+const F=Array.from({length:34},()=>({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6,s:.2+Math.random()*.5}));
+function draw(){x.clearRect(0,0,W,H);
+  F.forEach(f=>{f.p+=.03;f.x+=Math.cos(f.p)*f.s;f.y+=Math.sin(f.p*.8)*f.s;const a=.4+.6*Math.abs(Math.sin(f.p));x.fillStyle=`rgba(167,255,210,${a})`;x.shadowColor='#34e89e';x.shadowBlur=14;x.beginPath();x.arc(f.x,f.y,2.2,0,7);x.fill()});
+  x.shadowBlur=0;
+  P.forEach((p,i)=>{p.y+=p.v;p.w+=p.s*3;p.x+=Math.sin(p.w)*.9+.3;if(p.y>H+20||p.x>W+20){P[i]=mk();P[i].y=-20}
+    x.save();x.translate(p.x,p.y);x.rotate(p.w);x.fillStyle=p.leaf?'rgba(110,245,185,.75)':'rgba(255,205,225,.7)';x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,7);x.fill();x.restore()});
+  requestAnimationFrame(draw)}
+draw();
+go(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
